@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio Milestone: Interactive Viewer</title>
+    <style>
+        body { margin: 20px; font-family: sans-serif; background-color: #111; color: white; }
+        canvas { display: block; background: black; margin-bottom: 10px; }
+        .control-panel { margin-top: 10px; }
+    </style>
+
+    <!-- Textbook math helpers must load before the module script -->
+    <script src="Common/initShaders.js"></script>
+    <script src="Common/MV.js"></script>
+</head>
+<body>
+
+    <canvas id="gl-canvas" width="512" height="512">
+        Oops ... your browser doesn't support HTML5 canvas
+    </canvas>
+
+    <!-- The Textbook Interactive Slider -->
+    <div class="control-panel">
+        depth 1 <input id="depthSlider" type="range" min="1" max="20" step="1" value="10" /> 20
+    </div>
+
+    <!-- 2. FIXED: Added 'defer' so this script waits patiently for MV.js to finish loading -->
+    <script type="module" src="main.js" defer></script>
+
+</body>
+</html>
