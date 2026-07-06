@@ -1,8 +1,7 @@
 function initBuffers(gl) {
-  // 1. Call each buffer initialization function cleanly
+  // Set up the vertex, color, and index buffers
   const positionBuffer = initPositionBuffer(gl);
   const colorBuffer = initColorBuffer(gl);
-
   const indexBuffer = initIndexBuffer(gl);
 
   return {
@@ -37,12 +36,11 @@ function initPositionBuffer(gl) {
 ];
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
   
-  // 3. Only return the specific WebGLBuffer object, not a nested object
   return positionBuffer;
 }
 
 function initColorBuffer(gl) {
-  // specifies the color fo the faces.
+  // Set the color for each face
 const faceColors = [
   [1.0, 1.0, 1.0, 1.0], // Front face: white
   [1.0, 0.0, 0.0, 1.0], // Back face: red
@@ -52,14 +50,13 @@ const faceColors = [
   [1.0, 0.0, 1.0, 1.0], // Left face: purple
 ];
 
-// specifies color array.
 let colors = [];
 
 for (const color of faceColors) {
-  // Repeat each color four times for the four vertices of the face that make up a cube
+  // Each face has 4 vertices, so repeat the color 4 times
   colors = colors.concat(color, color, color, color);
 }
-  // Now create the color buffer.
+  // Create the color buffer and send it to the GPU
   const colorBuffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(colors), gl.STATIC_DRAW);
@@ -68,17 +65,11 @@ for (const color of faceColors) {
 }
 
 function initIndexBuffer(gl) {
+  // Create a buffer for the index order
   const indexBuffer = gl.createBuffer();
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
 
-  // This array defines each face as two triangles, using the
-  // indices into the vertex array to specify each triangle's
-  // position.
-
-
-  // Don't understand the purpose of this array very well. 
-  // I think it's for defining the indices of the vertices that make up each face of the cube.
-  // TODO: replace with variables that are more descriptive
+  // Map vertex positions to faces (2 triangles per face)
   const indices = [
      0,  1,  2,      0,  2,  3,    // front
      4,  5,  6,      4,  6,  7,    // back
